@@ -1,0 +1,91 @@
+AppWindow, QMessageBox, QFileDialog {
+    background: qradialgradient(cx:0.5, cy:0.75, radius:0.7, fx:0.5, fy:0.75, stop:0 $stop0, stop:1 $stop1);
+    background-image: url($assets/noise.png);
+    }
+
+QWidget { color: $windowtext; }
+
+QLabel[severity="info"] { color: $info; }
+QLabel[severity="warning"] { color: $warning; }
+QLabel[severity="error"] { color: $error; }
+
+QTreeView {
+    border: 2px solid $border;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 64);
+    padding: 4px; color: $text;
+    selection-background-color: $highlight;
+    selection-color: $highlightedtext;
+    }
+QHeaderView { background: transparent; }
+QHeaderView::section {
+    background: $button;
+    color: $text;
+    border: 2px solid $border;
+    border-radius: 4px;
+    padding: 4px;
+    margin: 2px;
+    }
+
+QScrollBar:vertical {
+    border: 2px solid $border;
+    border-radius: 4px;
+    background: $base;
+    width: 16px;
+    margin: 20px 0 20px 0;
+}
+QScrollBar::handle:vertical {
+    background: $accent;
+    min-height: 20px;
+    border: 2px solid $border;
+    border-radius: 4px;
+}
+QScrollBar::add-line:vertical {
+    border: 4px solid $border;
+    border-radius: 4px;
+    background: $accent;
+    height: 20px;
+    subcontrol-position: bottom;
+    subcontrol-origin: margin;
+}
+
+QScrollBar::sub-line:vertical {
+    border: 4px solid $border;
+    border-radius: 4px;
+    background: $accent;
+    height: 20px;
+    subcontrol-position: top;
+    subcontrol-origin: margin;
+}
+
+QCheckBox::indicator { width: 12px; height: 12px; border: 4px solid $border; border-radius: 8px; background: $button; }
+QCheckBox::indicator:checked { background: $accent; }
+QCheckBox::indicator:unchecked { background: $dark; }
+
+QGroupBox { border: 2px solid $border; border-radius: 8px; margin-top: 1.2em; padding-top: 4px; font-size: 14pt; background: rgba(0, 0, 0, 64)}
+QGroupBox::title { subcontrol-origin: margin; left: 6px; padding: 0 3px; color: $windowtext; }
+
+QPushButton { border: 2px solid $border; border-radius: 4px; background: $button; padding: 4px 8px; color: $buttontext;}
+QPushButton:hover { background: $midlight; }
+QPushButton:pressed { background: $light; }
+QPushButton:disabled { background: $window; color: $placeholdertext; }
+
+QPushButton#flameHomeDirButton,
+QPushButton#flameSetupsDirButton,
+QPushButton#flameMediaDirButton,
+QPushButton#flameCatalogDirButton {
+    text-align: left;
+    padding-left: 8px;
+}
+
+QLineEdit { border: 2px solid $border; border-radius: 4px; background: $button; padding: 4px 8px; color: $buttontext }
+
+QComboBox { border: 2px solid $border; border-radius: 4px; background: $button; padding: 4px 8px; color: $buttontext }
+QComboBox QAbstractItemView {
+    background: $base;
+    color: $text;
+    border: 2px solid $border;
+    selection-background-color: $highlight;
+    selection-color: $highlightedtext;
+    outline: 0;
+}
