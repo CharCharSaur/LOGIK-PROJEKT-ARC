@@ -3,7 +3,7 @@
 # Filename:     app.py
 # Purpose:      Main entry point for the LOGIK-PROJEKT application.
 # Description:  Initializes and runs the PySide6 GUI application.
-
+import json
 # Author:       phil_man@mac.com
 # Copyright:    Copyright (c) 2025
 # Disclaimer:   Disclaimer at bottom of script.
@@ -25,6 +25,9 @@ import shutil
 from datetime import (
     datetime
 )
+from pathlib import Path
+
+from PySide6 import QtGui
 from PySide6.QtWidgets import (
     QApplication
 )
@@ -36,6 +39,10 @@ from src.ui.themes.modular_dark_theme import (
 )
 from src.ui import (
     ui_config
+)
+
+from src.ui.themes.stylesheet_loader import (
+    load_stylesheet
 )
 
 
@@ -112,9 +119,16 @@ def main():
     app = (
         QApplication(sys.argv)
     )
-    app.setStyleSheet(
-        LogikProjektModularTheme.get_stylesheet()
-    )
+    from src.ui.themes.stylesheet_loader import load_stylesheet
+
+    app.setStyle("Windows")
+    pal = app.palette()
+    palette_file = Path(load_stylesheet.__code__.co_filename).with_name("flame_palette_2027-1.json")
+    for g, roles in json.loads(palette_file.read_text()).items():
+        for r, h in roles.items():
+            pal.setColor(getattr(QtGui.QPalette.ColorGroup, g), getattr(QtGui.QPalette.ColorRole, r), QtGui.QColor(h))
+    app.setPalette(pal)
+    app.setStyleSheet(load_stylesheet("logik_projekt.qss"))
 
     main_window = AppWindow()
     main_window.setWindowTitle(
