@@ -125,8 +125,13 @@ def main():
     pal = app.palette()
     palette_file = Path(load_stylesheet.__code__.co_filename).with_name("flame_palette_2027-1.json")
     for g, roles in json.loads(palette_file.read_text()).items():
+        group = getattr(QtGui.QPalette.ColorGroup, g)
         for r, h in roles.items():
-            pal.setColor(getattr(QtGui.QPalette.ColorGroup, g), getattr(QtGui.QPalette.ColorRole, r), QtGui.QColor(h))
+            role = getattr(QtGui.QPalette.ColorRole, r, None)
+            if role is None:
+                logging.info(f"Palette role {r} not in this Qt; skipped.")
+                continue
+            pal.setColor(group, role, QtGui.QColor(h))
     app.setPalette(pal)
     app.setStyleSheet(load_stylesheet("logik_projekt.qss"))
 
