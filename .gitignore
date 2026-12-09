@@ -162,3 +162,4 @@ scratch
 /LOGIK-PROJEKT-*.app/
 /install/logs/*
 /LOGIK-PROJEKT.desktop
+/run_logikprojekt_linux.sh
