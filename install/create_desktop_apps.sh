@@ -325,7 +325,7 @@ chmod +x $desktop_entry_file
 if [[ "$(uname)" == "Linux" ]]; then
     log_message "Moving the file to /usr/share/applications/"
     mv $desktop_entry_file /usr/share/applications/
-elif [[ "	$(uname)" == "Darwin" ]]; then
+elif [[ "$(uname)" == "Darwin" ]]; then
     log_message "This script is not configured to move files on macOS (Darwin)."
 else
     log_message "Unsupported operating system: $(uname)"
